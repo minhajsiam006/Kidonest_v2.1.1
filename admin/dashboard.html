@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-admin-protected>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f5">
+    <meta name="description" content="KidoNest store operations dashboard with live order and sales metrics.">
+    <title>Dashboard · KidoNest Admin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <script>document.documentElement.dataset.adminAuth = "checking";</script>
+    <script src="assets/js/auth.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="assets/js/admin.js" defer></script>
+  </head>
+  <body data-admin-protected>
+    <div class="app-shell">
+      <div class="mobile-scrim" id="mobileScrim" aria-hidden="true"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="dashboard.html" aria-label="KidoNest Admin dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8L20 3.5Z" fill="currentColor" opacity=".14"/>
+              <path d="M13.5 19.8c0-4 2.4-6.5 6.5-6.5s6.5 2.5 6.5 6.5-2.4 6.8-6.5 6.8-6.5-2.8-6.5-6.8Z" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16.4 18.2h.1m7 0h.1M17 22c.9 1 1.8 1.4 3 1.4s2.1-.4 3-1.4" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>KidoNest</strong><small>ADMIN CONSOLE</small></span>
+        </a>
+
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link active" href="dashboard.html" aria-current="page">
+            <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="products.html">
+            <i data-lucide="package-2"></i><span>Products</span>
+          </a>
+          <a class="nav-link" href="categories.html">
+            <i data-lucide="shapes"></i><span>Categories</span>
+          </a>
+          <a class="nav-link" href="inventory.html">
+            <i data-lucide="boxes"></i><span>Inventory</span>
+          </a>
+          <a class="nav-link" href="orders.html">
+            <i data-lucide="shopping-bag"></i><span>Orders</span>
+          </a>
+          <a class="nav-link" href="customers.html">
+            <i data-lucide="users-round"></i><span>Customers</span>
+          </a>
+          <a class="nav-link" href="coupons.html">
+            <i data-lucide="ticket-percent"></i><span>Coupons</span>
+          </a>
+          <a class="nav-link" href="shipping.html">
+            <i data-lucide="truck"></i><span>Shipping &amp; Delivery</span>
+          </a>
+          <a class="nav-link" href="payment.html">
+            <i data-lucide="credit-card"></i><span>Payment Management</span>
+          </a>
+          <a class="nav-link placeholder-link" href="#reviews" data-module="Reviews">
+            <i data-lucide="star"></i><span>Reviews</span>
+          </a>
+
+          <div class="nav-caption nav-caption-spaced">INSIGHTS</div>
+          <a class="nav-link placeholder-link" href="#reports" data-module="Reports">
+            <i data-lucide="chart-no-axes-combined"></i><span>Reports</span>
+          </a>
+          <a class="nav-link" href="settings.html">
+            <i data-lucide="settings-2"></i><span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon"><i data-lucide="sparkles"></i></span>
+            <strong>Made for little moments</strong>
+            <p>A calmer way to care for your shop.</p>
+          </div>
+          <button class="collapse-button" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+            <i data-lucide="panel-left-close"></i><span>Collapse menu</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-start">
+            <button class="icon-button mobile-menu-button" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+              <i data-lucide="menu"></i>
+            </button>
+            <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong>Dashboard</strong></div>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="global-search">
+              <i data-lucide="search"></i>
+              <input id="globalSearch" type="search" placeholder="Search orders…" aria-label="Search orders">
+              <kbd>⌘ K</kbd>
+            </label>
+            <div class="popover-wrap">
+              <button class="icon-button notification-button" id="notificationToggle" type="button" aria-label="Notifications" aria-expanded="false">
+                <i data-lucide="bell"></i><span class="notification-dot"></span>
+              </button>
+              <div class="popover notification-popover" id="notificationMenu" hidden>
+                <div class="popover-heading"><strong>Notifications</strong><span>Today</span></div>
+                <div class="popover-foot">No notifications are configured.</div>
+              </div>
+            </div>
+            <div class="topbar-divider"></div>
+            <div class="popover-wrap profile-wrap">
+              <button class="profile-button" id="profileToggle" type="button" aria-expanded="false">
+                <span class="avatar">AM</span>
+                <span class="profile-copy"><strong>Alex Morgan</strong><small>Store admin</small></span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="popover profile-popover" id="profileMenu" hidden>
+                <div class="profile-menu-heading"><span class="avatar">AM</span><span><strong>Admin account</strong><small>Authenticated session</small></span></div>
+                <a class="profile-menu-item" href="settings.html"><i data-lucide="settings-2"></i>Settings</a>
+                <div class="profile-menu-separator"></div>
+                <button type="button" class="profile-menu-item" data-admin-logout><i data-lucide="log-out"></i>Sign out</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-main">
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> STORE OVERVIEW</div>
+              <h1>Store overview</h1>
+              <p>Here’s what’s happening with your store today.</p>
+            </div>
+            <button class="date-range-button" id="dateRangeToggle" type="button" aria-label="Change chart date range">
+              <i data-lucide="calendar-days"></i><span id="dateRangeLabel">Last 7 days</span><i data-lucide="chevron-down" class="date-chevron"></i>
+            </button>
+            <div class="popover date-popover" id="dateRangeMenu" hidden>
+              <button type="button" data-range="7">Last 7 days</button>
+              <button type="button" data-range="30">Last 30 days</button>
+              <button type="button" data-range="90">Last 90 days</button>
+            </div>
+          </section>
+
+          <div class="sample-notice" role="note">
+            <i data-lucide="info"></i>
+            <span data-dashboard-status><strong>Live store metrics.</strong> Orders and revenue are loaded from the KidoNest database.</span>
+          </div>
+
+          <section class="summary-grid" aria-label="Store summary">
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-label">Total sales</span><span class="summary-icon sales-icon"><i data-lucide="wallet"></i></span></div>
+              <div class="summary-value" id="dashboardSalesValue">—</div>
+              <div class="summary-foot"><span class="neutral-foot" id="dashboardSalesPeriod">Last 7 days</span></div>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-label">Total orders</span><span class="summary-icon orders-icon"><i data-lucide="shopping-cart"></i></span></div>
+              <div class="summary-value" id="dashboardOrdersValue">—</div>
+              <div class="summary-foot"><span class="neutral-foot">Orders in selected period</span></div>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-label">Total products</span><span class="summary-icon products-icon"><i data-lucide="package"></i></span></div>
+              <div class="summary-value" id="dashboardProductsValue">—</div>
+              <div class="summary-foot"><span class="neutral-foot" id="dashboardCategoriesValue">— categories</span></div>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-label">Total customers</span><span class="summary-icon customers-icon"><i data-lucide="users"></i></span></div>
+              <div class="summary-value" id="dashboardCustomersValue">—</div>
+              <div class="summary-foot"><span class="neutral-foot">Customer records</span></div>
+            </article>
+          </section>
+
+          <section class="content-grid">
+            <article class="panel sales-panel">
+              <div class="panel-heading">
+                <div><h2>Sales overview</h2><p>Revenue performance in BDT</p></div>
+                <button class="subtle-select" type="button" id="chartMetricToggle"><span>Revenue</span><i data-lucide="chevron-down"></i></button>
+              </div>
+              <div class="chart-summary"><strong id="chartTotal">৳0</strong><span class="chart-summary-caption">revenue in selected period</span></div>
+              <div class="chart-wrap"><canvas id="salesChart" role="img" aria-label="Sales revenue chart for the selected period"></canvas></div>
+            </article>
+
+            <article class="panel top-products-panel">
+              <div class="panel-heading">
+                <div><h2>Top selling products</h2><p>By units sold</p></div>
+                <span class="more-button" aria-hidden="true"><i data-lucide="chart-no-axes-column-increasing"></i></span>
+              </div>
+              <div class="product-list" id="topProductsList"></div>
+              <a class="text-action" href="products.html">Manage products <i data-lucide="arrow-right"></i></a>
+            </article>
+          </section>
+
+          <section class="panel orders-panel" aria-labelledby="ordersHeading">
+            <div class="panel-heading orders-heading">
+              <div><h2 id="ordersHeading">Recent orders</h2><p>Latest activity from the store</p></div>
+              <a class="text-action" href="orders.html">View all orders <i data-lucide="arrow-right"></i></a>
+            </div>
+            <div class="table-scroll">
+              <table class="orders-table">
+                <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>PRODUCT</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+              <div class="empty-search" id="emptySearch" hidden>No recent orders match your search.</div>
+            </div>
+            <div class="table-footer"><span>Showing <strong id="visibleOrderCount">0</strong> recent orders</span><span class="pagination-note">Live order records</span></div>
+          </section>
+
+          <footer class="dashboard-footer"><span>© 2026 KidoNest Admin</span><span>Store dashboard <span class="footer-dot">·</span> Live database data</span></footer>
+        </main>
+      </div>
+      <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </body>
+</html>

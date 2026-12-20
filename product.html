@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6f0">
+  <meta name="description" content="Discover KidoNest kidswear. Comfort in every hug.">
+  <title>Product Details — KidoNest</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="product-page">
+  <div class="announcement">
+    <p>A little something for their next big adventure <span>—</span> discover the collection</p>
+    <a href="index.html#new-in">Shop new arrivals <span aria-hidden="true">→</span></a>
+  </div>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html#top">
+        <span class="wordmark-main"><span>Kido</span><b>Nest</b></span>
+        <span class="wordmark-tagline">COMFORT IN EVERY HUG</span>
+      </a>
+      <button class="mobile-menu-toggle icon-button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#boys">Boys</a>
+        <a href="index.html#girls">Girls</a>
+        <a href="index.html#baby">Baby</a>
+        <a href="index.html#new-in">New In</a>
+        <a href="index.html#collections">Collections</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+        </button>
+        <button class="icon-button wishlist-toggle" aria-label="Wishlist, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.7c0 4.2-8.2 10-8.2 10s-8.2-5.8-8.2-10A4.2 4.2 0 0 1 12 6.2a4.2 4.2 0 0 1 8.2 2.5Z"/></svg>
+          <span class="count-badge wishlist-count">0</span>
+        </button>
+        <button class="icon-button cart-toggle" aria-label="Shopping bag, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span class="count-badge cart-count">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-panel" aria-hidden="true">
+      <label class="sr-only" for="site-search">Search products</label>
+      <input id="site-search" type="search" placeholder="What are you looking for?">
+      <button class="search-submit" type="button">Search</button>
+    </div>
+  </header>
+
+  <main class="section-wrap product-page-main">
+    <section class="product-detail" data-product-detail>
+      <nav class="product-breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html#shop">Shop</a><span aria-hidden="true">/</span>
+        <a data-product-category href="category.html">Collection</a><span aria-hidden="true">/</span>
+        <span data-product-name>Product</span>
+      </nav>
+      <p class="product-detail-error" data-product-error role="status" hidden>
+        This product could not be found. Browse the collections to find something lovely.
+        <a href="index.html#shop">Explore collections</a>
+      </p>
+      <div class="product-detail-content" hidden>
+        <div class="product-detail-gallery">
+          <div class="product-detail-image">
+            <img data-product-image src="Kidonest.jpg" alt="">
+            <span class="product-image-label">CAMPAIGN IMAGE PREVIEW</span>
+          </div>
+          <p class="product-image-note">Product imagery and availability reflect the current catalog.</p>
+        </div>
+        <div class="product-detail-copy">
+          <span class="eyebrow" data-product-eyebrow>A LITTLE FAVORITE</span>
+          <h1 data-product-name>Product</h1>
+          <p class="product-detail-price" data-product-price></p>
+          <p class="product-detail-description" data-product-description>A little favorite from the KidoNest collection.</p>
+          <label for="product-size" data-size-label>Choose a size</label>
+          <select id="product-size" data-variant-option="sizeLabel" data-variant-label="a size">
+            <option value="">Select a size</option>
+          </select>
+          <div class="product-variant-options" data-variant-options></div>
+          <p class="product-size-note" data-product-option-note>Select your available product options before adding this item to your bag.</p>
+          <div class="product-detail-actions">
+            <button class="button button-dark product-detail-add" type="button" data-product-add data-size-required="true">Add to bag <span aria-hidden="true">+</span></button>
+            <button class="heart-button product-detail-wish" type="button" aria-label="Add product to wishlist" data-wish="">♡</button>
+          </div>
+          <a class="product-back-link" data-product-category href="category.html">Back to collection <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="archive-footer">
+    <div class="section-wrap">
+      <a class="wordmark" href="index.html#top">
+        <span class="wordmark-main"><span>Kido</span><b>Nest</b></span>
+        <span class="wordmark-tagline">COMFORT IN EVERY HUG</span>
+      </a>
+      <p>Thoughtfully chosen styles for all the little moments that mean a lot.</p>
+      <span>© 2026 KidoNest. Comfort in every hug.</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

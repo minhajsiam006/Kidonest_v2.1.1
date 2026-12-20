@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-admin-protected>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f5">
+    <meta name="description" content="Manage KidoNest customer records and order history.">
+    <title>Customers · KidoNest Admin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <script>document.documentElement.dataset.adminAuth = "checking";</script>
+    <script src="assets/js/auth.js"></script>
+    <link rel="stylesheet" href="assets/css/customers.css">
+    <link rel="stylesheet" href="assets/css/overlays.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/customers.js" defer></script>
+  </head>
+  <body data-admin-protected>
+    <div class="app-shell">
+      <div class="mobile-scrim" id="mobileScrim" aria-hidden="true"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="dashboard.html" aria-label="KidoNest Admin dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8L20 3.5Z" fill="currentColor" opacity=".14"/>
+              <path d="M13.5 19.8c0-4 2.4-6.5 6.5-6.5s6.5 2.5 6.5 6.5-2.4 6.8-6.5 6.8-6.5-2.8-6.5-6.8Z" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16.4 18.2h.1m7 0h.1M17 22c.9 1 1.8 1.4 3 1.4s2.1-.4 3-1.4" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>KidoNest</strong><small>ADMIN CONSOLE</small></span>
+        </a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+          <a class="nav-link" href="products.html"><i data-lucide="package-2"></i><span>Products</span></a>
+          <a class="nav-link" href="categories.html"><i data-lucide="shapes"></i><span>Categories</span></a>
+          <a class="nav-link" href="inventory.html"><i data-lucide="boxes"></i><span>Inventory</span></a>
+          <a class="nav-link" href="orders.html"><i data-lucide="shopping-bag"></i><span>Orders</span></a>
+          <a class="nav-link active" href="customers.html" aria-current="page"><i data-lucide="users-round"></i><span>Customers</span></a>
+          <a class="nav-link" href="coupons.html"><i data-lucide="ticket-percent"></i><span>Coupons</span></a>
+          <a class="nav-link" href="shipping.html"><i data-lucide="truck"></i><span>Shipping &amp; Delivery</span></a>
+          <a class="nav-link" href="payment.html"><i data-lucide="credit-card"></i><span>Payment Management</span></a>
+          <a class="nav-link placeholder-link" href="#reviews" data-module="Reviews"><i data-lucide="star"></i><span>Reviews</span></a>
+          <div class="nav-caption nav-caption-spaced">INSIGHTS</div>
+          <a class="nav-link placeholder-link" href="#reports" data-module="Reports"><i data-lucide="chart-no-axes-combined"></i><span>Reports</span></a>
+          <a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-icon"><i data-lucide="sparkles"></i></span><strong>Made for little moments</strong><p>A calmer way to care for your shop.</p></div>
+          <button class="collapse-button" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><i data-lucide="panel-left-close"></i><span>Collapse menu</span></button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-start">
+            <button class="icon-button mobile-menu-button" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+            <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><i data-lucide="chevron-right"></i><strong>Customers</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <label class="global-search customers-global-search"><i data-lucide="search"></i><input id="customerSearch" type="search" autocomplete="off" placeholder="Search customers…" aria-label="Search customers by name, email, or phone"><kbd>⌘ K</kbd></label>
+            <div class="popover-wrap">
+              <button class="icon-button notification-button" id="notificationToggle" type="button" aria-label="Notifications" aria-expanded="false"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+              <div class="popover notification-popover" id="notificationMenu" hidden>
+                <div class="popover-heading"><strong>Notifications</strong><span>Today</span></div>
+                <div class="notification-item"><span class="notification-symbol"><i data-lucide="package-check"></i></span><span><strong>New order received</strong><small>Order #KN-2052 · just now</small></span></div>
+                <div class="notification-item"><span class="notification-symbol peach"><i data-lucide="message-circle"></i></span><span><strong>New review to read</strong><small>Sample notification · 2 hours ago</small></span></div>
+                <div class="popover-foot">Sample notifications for preview</div>
+              </div>
+            </div>
+            <div class="topbar-divider"></div>
+            <div class="popover-wrap profile-wrap">
+              <button class="profile-button" id="profileToggle" type="button" aria-expanded="false"><span class="avatar">AM</span><span class="profile-copy"><strong>Alex Morgan</strong><small>Store admin</small></span><i data-lucide="chevron-down"></i></button>
+              <div class="popover profile-popover" id="profileMenu" hidden>
+                <div class="profile-menu-heading"><span class="avatar">AM</span><span><strong>Alex Morgan</strong><small>admin@kidonest.example</small></span></div>
+                <button type="button" class="profile-menu-item" data-toast="Profile settings are a visual placeholder in this preview."><i data-lucide="user-round"></i>My profile</button>
+                <button type="button" class="profile-menu-item" data-toast="Settings are a visual placeholder in this preview."><i data-lucide="settings-2"></i>Settings</button>
+                <div class="profile-menu-separator"></div>
+                <button type="button" class="profile-menu-item" data-toast="This preview does not have sign-out functionality."><i data-lucide="log-out"></i>Sign out</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-main customers-main">
+          <section class="page-heading customers-page-heading">
+            <div class="page-heading-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> STORE RELATIONSHIPS</div>
+              <h1>Customers</h1>
+              <p>Get to know your shoppers and keep their order history close at hand.</p>
+            </div>
+          </section>
+
+          <div class="sample-notice" role="note"><i data-lucide="info"></i><span><strong>Live customer records.</strong> Customer information is collected from completed checkout activity and saved with order history.</span></div>
+
+          <section class="summary-grid customers-summary-grid" aria-label="Customer overview">
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Total customers</span><span class="summary-icon customers-icon"><i data-lucide="users-round"></i></span></div><div class="summary-value" id="totalCustomersValue">—</div><div class="summary-foot"><span class="neutral-foot">Recorded in the store</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Active</span><span class="summary-icon products-icon"><i data-lucide="user-round-check"></i></span></div><div class="summary-value" id="activeCustomersValue">—</div><div class="summary-foot"><span class="neutral-foot">Currently active accounts</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Inactive</span><span class="summary-icon orders-icon"><i data-lucide="user-round-x"></i></span></div><div class="summary-value" id="inactiveCustomersValue">—</div><div class="summary-foot"><span class="neutral-foot">Not currently active</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Lifetime value</span><span class="summary-icon sales-icon"><i data-lucide="wallet"></i></span></div><div class="summary-value customer-lifetime-value" id="customerLifetimeValue">—</div><div class="summary-foot"><span class="neutral-foot">Sample customer spend</span></div></article>
+          </section>
+
+          <section class="panel customers-workspace" aria-label="Customer list">
+            <div class="customers-toolbar">
+              <div class="customers-result-label"><strong id="customersResultCount">0</strong> customers</div>
+              <div class="customers-controls" aria-label="Filter and sort customers">
+                <label class="product-filter"><i data-lucide="list-filter"></i><select id="customerStatusFilter" aria-label="Filter by customer status"><option value="">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select></label>
+                <label class="product-filter"><i data-lucide="arrow-up-down"></i><select id="customersSort" aria-label="Sort customers"><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="orders-desc">Most orders</option><option value="spent-desc">Highest spend</option><option value="spent-asc">Lowest spend</option><option value="registered-desc">Newest joined</option><option value="registered-asc">Oldest joined</option></select></label>
+              </div>
+            </div>
+            <div class="customers-table-scroll">
+              <table class="management-customers-table">
+                <thead><tr><th scope="col">CUSTOMER ID</th><th scope="col">NAME</th><th scope="col">EMAIL</th><th scope="col">PHONE</th><th scope="col">ORDERS</th><th scope="col">TOTAL SPENT</th><th scope="col">REGISTERED</th><th scope="col">STATUS</th><th scope="col">ACTIONS</th></tr></thead>
+                <tbody id="customersTableBody"></tbody>
+              </table>
+            </div>
+            <div class="customers-table-footer"><span class="customers-count-note" id="customersPageCount" aria-live="polite"></span><nav class="product-pagination" id="customersPagination" aria-label="Customer pages"></nav></div>
+          </section>
+
+          <footer class="dashboard-footer customers-footer"><span>© 2026 KidoNest Admin</span><span>Customer records <span class="footer-dot">·</span> Live database data</span></footer>
+        </main>
+      </div>
+      <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <div class="modal-backdrop" id="customerDetailsModal" hidden>
+      <section class="product-modal customer-details-modal" role="dialog" aria-modal="true" aria-labelledby="customerDetailsTitle">
+        <header class="product-modal-header"><div><h2 id="customerDetailsTitle">Customer details</h2><p id="customerDetailsSubtitle">Customer information and order history.</p></div><button class="modal-close" type="button" data-close-customer-details aria-label="Close customer details"><i data-lucide="x"></i></button></header>
+        <div class="customer-details-content" id="customerDetailsContent"></div>
+        <footer class="product-modal-footer"><span class="field-hint">Customer details are read-only.</span><div class="form-actions"><button class="secondary-button" type="button" data-close-customer-details>Close details</button></div></footer>
+      </section>
+    </div>
+  </body>
+</html>

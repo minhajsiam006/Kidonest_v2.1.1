@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6f0">
+  <meta name="description" content="Complete your KidoNest order details.">
+  <title>Checkout — KidoNest</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="store-page checkout-page">
+  <div class="announcement">
+    <p>A little something for their next big adventure <span>—</span> discover the collection</p>
+    <a href="index.html#new-in">Shop new arrivals <span aria-hidden="true">→</span></a>
+  </div>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html#top">
+        <span class="wordmark-main"><span>Kido</span><b>Nest</b></span>
+        <span class="wordmark-tagline">COMFORT IN EVERY HUG</span>
+      </a>
+      <button class="mobile-menu-toggle icon-button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#shop">Shop</a>
+        <a href="index.html#boys">Boys</a>
+        <a href="index.html#girls">Girls</a>
+        <a href="index.html#baby">Baby</a>
+        <a href="index.html#new-in">New In</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+        </button>
+        <button class="icon-button wishlist-toggle" aria-label="Wishlist, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.7c0 4.2-8.2 10-8.2 10s-8.2-5.8-8.2-10A4.2 4.2 0 0 1 12 6.2a4.2 4.2 0 0 1 8.2 2.5Z"/></svg>
+          <span class="count-badge wishlist-count">0</span>
+        </button>
+        <button class="icon-button cart-toggle" aria-label="Shopping bag, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span class="count-badge cart-count">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-panel" aria-hidden="true">
+      <label class="sr-only" for="site-search">Search products</label>
+      <input id="site-search" type="search" placeholder="What are you looking for?">
+      <button class="search-submit" type="button">Search</button>
+    </div>
+  </header>
+
+  <main class="store-page-main section-wrap" data-checkout-page>
+    <a class="archive-back-link" href="cart.html"><span aria-hidden="true">←</span> Back to your bag</a>
+    <section class="page-intro compact-page-intro">
+      <span class="eyebrow">ONE LAST LITTLE STEP</span>
+      <h1>Checkout.</h1>
+      <p>Place a cash-on-delivery order for a configured delivery area.</p>
+    </section>
+    <div class="empty-state checkout-empty" data-checkout-empty hidden>
+      <span class="empty-state-icon" aria-hidden="true">♡</span>
+      <h2>Your bag is empty.</h2>
+      <p>Add a product to your bag before checking out.</p>
+      <a class="button button-dark" href="index.html#shop">Explore collections <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="checkout-layout">
+      <form class="checkout-form" data-checkout-form hidden>
+        <fieldset class="checkout-fieldset">
+          <legend>Delivery details</legend>
+          <div class="checkout-fields">
+            <label class="form-field form-field-wide">Full name
+              <input name="name" autocomplete="name" required>
+            </label>
+            <label class="form-field">Phone number
+              <input name="phone" type="tel" autocomplete="tel" required>
+            </label>
+            <label class="form-field"><span class="form-field-title">Email <span class="field-optional">(optional)</span></span>
+              <input name="email" type="email" autocomplete="email">
+            </label>
+            <label class="form-field form-field-wide">Delivery address
+              <textarea name="address" autocomplete="street-address" rows="3" required></textarea>
+            </label>
+            <label class="form-field form-field-wide">District / city
+              <input name="district" autocomplete="address-level2" required>
+            </label>
+            <label class="form-field form-field-wide">Area / neighborhood
+              <input name="area" autocomplete="address-level3" required>
+            </label>
+            <label class="form-field">Postal code <span class="field-optional">(optional)</span>
+              <input name="postalCode" autocomplete="postal-code" maxlength="24">
+            </label>
+          </div>
+        </fieldset>
+        <fieldset class="checkout-fieldset payment-fieldset">
+          <legend>Payment method</legend>
+          <label class="payment-choice is-selected">
+            <input type="radio" name="payment-method" value="cod" checked>
+            <span class="payment-choice-copy"><strong>Cash on Delivery</strong><small>Pay when your order arrives.</small></span>
+            <span class="payment-choice-mark" aria-hidden="true">✓</span>
+          </label>
+        </fieldset>
+        <div class="checkout-coupon">
+          <label class="form-field" for="checkoutCouponCode">Coupon code
+            <input id="checkoutCouponCode" name="couponCode" type="text" maxlength="32" autocomplete="off" placeholder="Enter a coupon code">
+          </label>
+          <button class="button button-light" type="button" data-coupon-apply>Apply coupon</button>
+          <p data-coupon-message role="status" aria-live="polite"></p>
+        </div>
+        <p class="checkout-demo-note">Your details are sent securely to place and track your order. Payment is collected on delivery.</p>
+        <p class="checkout-message" data-checkout-message role="status" aria-live="polite"></p>
+        <button class="button button-dark checkout-submit" data-checkout-submit type="submit">Place COD order <span aria-hidden="true">→</span></button>
+      </form>
+      <aside class="checkout-summary" data-checkout-summary>
+        <h2>Your order</h2>
+        <ul class="checkout-items" data-checkout-items></ul>
+        <div class="summary-row"><span>Items subtotal</span><strong data-checkout-subtotal>৳0</strong></div>
+        <div class="summary-row"><span>Delivery</span><strong data-checkout-delivery>Enter delivery area</strong></div>
+        <div class="summary-row" data-checkout-discount-row hidden><span>Coupon discount</span><strong data-checkout-discount>−৳0</strong></div>
+        <div class="summary-row summary-total"><span>Order total</span><strong data-checkout-total>৳0</strong></div>
+        <p class="summary-note">Order totals are recalculated by the server before confirmation.</p>
+      </aside>
+    </div>
+    <section class="order-confirmation" data-order-confirmation hidden aria-live="polite">
+      <p class="eyebrow">ORDER RECEIVED</p>
+      <h2 data-order-confirmation-title>Thank you for your order.</h2>
+      <p data-order-confirmation-message></p>
+      <div class="order-tracking-details" data-order-tracking-details></div>
+      <a class="button button-dark" href="index.html#shop">Continue shopping <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="archive-footer">
+    <div class="section-wrap">
+      <a class="wordmark" href="index.html#top">
+        <span class="wordmark-main"><span>Kido</span><b>Nest</b></span>
+        <span class="wordmark-tagline">COMFORT IN EVERY HUG</span>
+      </a>
+      <p>Thoughtfully chosen styles for all the little moments that mean a lot.</p>
+      <span>© 2026 KidoNest. Comfort in every hug.</span>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

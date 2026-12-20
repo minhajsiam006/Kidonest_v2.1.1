@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-admin-protected>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f5">
+    <meta name="description" content="Create and manage KidoNest coupon promotions.">
+    <title>Coupons · KidoNest Admin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <script>document.documentElement.dataset.adminAuth = "checking";</script>
+    <script src="assets/js/auth.js"></script>
+    <link rel="stylesheet" href="assets/css/coupons.css">
+    <link rel="stylesheet" href="assets/css/overlays.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/coupons.js" defer></script>
+  </head>
+  <body data-admin-protected>
+    <div class="app-shell">
+      <div class="mobile-scrim" id="mobileScrim" aria-hidden="true"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="dashboard.html" aria-label="KidoNest Admin dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8L20 3.5Z" fill="currentColor" opacity=".14"/>
+              <path d="M13.5 19.8c0-4 2.4-6.5 6.5-6.5s6.5 2.5 6.5 6.5-2.4 6.8-6.5 6.8-6.5-2.8-6.5-6.8Z" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16.4 18.2h.1m7 0h.1M17 22c.9 1 1.8 1.4 3 1.4s2.1-.4 3-1.4" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>KidoNest</strong><small>ADMIN CONSOLE</small></span>
+        </a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+          <a class="nav-link" href="products.html"><i data-lucide="package-2"></i><span>Products</span></a>
+          <a class="nav-link" href="categories.html"><i data-lucide="shapes"></i><span>Categories</span></a>
+          <a class="nav-link" href="inventory.html"><i data-lucide="boxes"></i><span>Inventory</span></a>
+          <a class="nav-link" href="orders.html"><i data-lucide="shopping-bag"></i><span>Orders</span></a>
+          <a class="nav-link" href="customers.html"><i data-lucide="users-round"></i><span>Customers</span></a>
+          <a class="nav-link active" href="coupons.html" aria-current="page"><i data-lucide="ticket-percent"></i><span>Coupons</span></a>
+          <a class="nav-link" href="shipping.html"><i data-lucide="truck"></i><span>Shipping &amp; Delivery</span></a>
+          <a class="nav-link" href="payment.html"><i data-lucide="credit-card"></i><span>Payment Management</span></a>
+          <a class="nav-link placeholder-link" href="#reviews" data-module="Reviews"><i data-lucide="star"></i><span>Reviews</span></a>
+          <div class="nav-caption nav-caption-spaced">INSIGHTS</div>
+          <a class="nav-link placeholder-link" href="#reports" data-module="Reports"><i data-lucide="chart-no-axes-combined"></i><span>Reports</span></a>
+          <a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-icon"><i data-lucide="sparkles"></i></span><strong>Made for little moments</strong><p>A calmer way to care for your shop.</p></div>
+          <button class="collapse-button" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><i data-lucide="panel-left-close"></i><span>Collapse menu</span></button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-start">
+            <button class="icon-button mobile-menu-button" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+            <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><i data-lucide="chevron-right"></i><strong>Coupons</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <label class="global-search coupons-global-search"><i data-lucide="search"></i><input id="couponSearch" type="search" autocomplete="off" placeholder="Search coupon codes…" aria-label="Search coupon codes"><kbd>⌘ K</kbd></label>
+            <div class="popover-wrap">
+              <button class="icon-button notification-button" id="notificationToggle" type="button" aria-label="Notifications" aria-expanded="false"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+              <div class="popover notification-popover" id="notificationMenu" hidden>
+                <div class="popover-heading"><strong>Notifications</strong><span>Today</span></div>
+                <div class="notification-item"><span class="notification-symbol"><i data-lucide="package-check"></i></span><span><strong>New order received</strong><small>Order #KN-2052 · just now</small></span></div>
+                <div class="notification-item"><span class="notification-symbol peach"><i data-lucide="message-circle"></i></span><span><strong>New review to read</strong><small>Sample notification · 2 hours ago</small></span></div>
+                <div class="popover-foot">Sample notifications for preview</div>
+              </div>
+            </div>
+            <div class="topbar-divider"></div>
+            <div class="popover-wrap profile-wrap">
+              <button class="profile-button" id="profileToggle" type="button" aria-expanded="false"><span class="avatar">AM</span><span class="profile-copy"><strong>Alex Morgan</strong><small>Store admin</small></span><i data-lucide="chevron-down"></i></button>
+              <div class="popover profile-popover" id="profileMenu" hidden>
+                <div class="profile-menu-heading"><span class="avatar">AM</span><span><strong>Alex Morgan</strong><small>admin@kidonest.example</small></span></div>
+                <button type="button" class="profile-menu-item" data-toast="Profile settings are a visual placeholder in this preview."><i data-lucide="user-round"></i>My profile</button>
+                <button type="button" class="profile-menu-item" data-toast="Settings are a visual placeholder in this preview."><i data-lucide="settings-2"></i>Settings</button>
+                <div class="profile-menu-separator"></div>
+                <button type="button" class="profile-menu-item" data-toast="This preview does not have sign-out functionality."><i data-lucide="log-out"></i>Sign out</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-main coupons-main">
+          <section class="page-heading coupons-page-heading">
+            <div class="page-heading-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> PROMOTIONS</div>
+              <h1>Coupons</h1>
+              <p>Create offers, follow redemptions, and manage active promotions.</p>
+            </div>
+            <button class="primary-button add-coupon-button" id="addCouponButton" type="button"><i data-lucide="plus"></i><span>Add coupon</span></button>
+          </section>
+
+          <div class="sample-notice" role="note"><i data-lucide="info"></i><span><strong>Live coupon configuration.</strong> Changes are saved to the store database and validated again during checkout.</span></div>
+
+          <section class="summary-grid coupons-summary-grid" aria-label="Coupon overview">
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Total coupons</span><span class="summary-icon products-icon"><i data-lucide="ticket-percent"></i></span></div><div class="summary-value" id="totalCouponsValue">—</div><div class="summary-foot"><span class="neutral-foot">In your promotion list</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Active coupons</span><span class="summary-icon customers-icon"><i data-lucide="badge-percent"></i></span></div><div class="summary-value" id="activeCouponsValue">—</div><div class="summary-foot"><span class="neutral-foot">Available for eligible checkouts</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Total redemptions</span><span class="summary-icon orders-icon"><i data-lucide="scan-line"></i></span></div><div class="summary-value" id="couponRedemptionsValue">—</div><div class="summary-foot"><span class="neutral-foot">Across all coupons</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Expiring in 30 days</span><span class="summary-icon sales-icon"><i data-lucide="calendar-clock"></i></span></div><div class="summary-value" id="couponsExpiringValue">—</div><div class="summary-foot"><span class="neutral-foot">Active coupons only</span></div></article>
+          </section>
+
+          <section class="panel coupons-workspace" aria-label="Coupon list">
+            <div class="coupons-toolbar">
+              <div class="coupons-result-label"><strong id="couponsResultCount">0</strong> coupons</div>
+              <div class="coupons-controls" aria-label="Filter and sort coupons">
+                <label class="product-filter"><i data-lucide="list-filter"></i><select id="couponStatusFilter" aria-label="Filter by coupon status"><option value="">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select></label>
+                <label class="product-filter"><i data-lucide="ticket"></i><select id="couponTypeFilter" aria-label="Filter by discount type"><option value="">All discount types</option><option value="percentage">Percentage</option><option value="fixed">Fixed amount</option></select></label>
+                <label class="product-filter"><i data-lucide="arrow-up-down"></i><select id="couponsSort" aria-label="Sort coupons"><option value="code-asc">Code A–Z</option><option value="code-desc">Code Z–A</option><option value="value-desc">Discount high to low</option><option value="value-asc">Discount low to high</option><option value="expiry-asc">Expiry soonest</option><option value="expiry-desc">Expiry latest</option><option value="used-desc">Most used</option></select></label>
+              </div>
+            </div>
+            <div class="coupons-table-scroll">
+              <table class="management-coupons-table">
+                <thead><tr><th scope="col">CODE</th><th scope="col">DISCOUNT TYPE</th><th scope="col">DISCOUNT VALUE</th><th scope="col">MINIMUM ORDER</th><th scope="col">USAGE LIMIT</th><th scope="col">USED COUNT</th><th scope="col">EXPIRY DATE</th><th scope="col">STATUS</th><th scope="col">ACTIONS</th></tr></thead>
+                <tbody id="couponsTableBody"></tbody>
+              </table>
+            </div>
+            <div class="coupons-table-footer"><span class="coupons-count-note" id="couponsPageCount" aria-live="polite"></span><nav class="product-pagination" id="couponsPagination" aria-label="Coupon pages"></nav></div>
+          </section>
+
+          <footer class="dashboard-footer coupons-footer"><span>© 2026 KidoNest Admin</span><span>Coupon administration <span class="footer-dot">·</span> Live database data</span></footer>
+        </main>
+      </div>
+      <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <div class="modal-backdrop" id="couponModal" hidden>
+      <section class="product-modal coupon-modal" role="dialog" aria-modal="true" aria-labelledby="couponModalTitle">
+        <header class="product-modal-header"><div><h2 id="couponModalTitle">Add coupon</h2><p id="couponModalSubtitle">Configure a promotion for eligible customer orders.</p></div><button class="modal-close" type="button" data-close-coupon-modal aria-label="Close coupon form"><i data-lucide="x"></i></button></header>
+        <form id="couponForm" novalidate>
+          <div class="coupon-form-content">
+            <div class="coupon-form-error" id="couponFormError" role="alert" hidden></div>
+            <div class="coupon-form-grid">
+              <label class="form-field coupon-code-field"><span>Coupon code <b>*</b></span><input id="couponCode" name="code" type="text" maxlength="32" autocomplete="off" placeholder="e.g. LITTLE15" required><small>3–32 letters, numbers, hyphens, or underscores.</small></label>
+              <label class="form-field"><span>Discount type <b>*</b></span><select id="couponType" name="type" required><option value="percentage">Percentage</option><option value="fixed">Fixed amount</option></select></label>
+              <label class="form-field"><span id="couponValueLabel">Discount value (%) <b>*</b></span><input id="couponValue" name="value" type="number" min="0.01" step="0.01" placeholder="15" required></label>
+              <label class="form-field"><span>Minimum order amount</span><input id="couponMinimum" name="minimum" type="number" min="0" step="0.01" placeholder="0.00"><small>Enter 0 for no minimum.</small></label>
+              <label class="form-field"><span>Usage limit</span><input id="couponUsageLimit" name="usageLimit" type="number" min="0" step="1" placeholder="0"><small>Enter 0 for unlimited uses.</small></label>
+              <label class="form-field"><span>Used count</span><input id="couponUsedCount" name="usedCount" type="number" min="0" step="1" value="0" readonly><small>Updated automatically from successful orders.</small></label>
+              <label class="form-field"><span>Expiry date <b>*</b></span><input id="couponExpiry" name="expiry" type="date" required></label>
+              <label class="form-field"><span>Status</span><select id="couponStatus" name="status"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></label>
+            </div>
+          </div>
+          <footer class="product-modal-footer"><span class="field-hint">Coupons are validated again by the server.</span><div class="form-actions"><button class="secondary-button" type="button" data-close-coupon-modal>Cancel</button><button class="primary-button" id="saveCouponButton" type="submit">Save coupon</button></div></footer>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>

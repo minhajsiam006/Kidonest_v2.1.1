@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f5">
+    <title>Sign in · KidoNest Admin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <script src="assets/js/auth.js"></script>
+  </head>
+  <body class="login-page">
+    <main class="login-card">
+      <a class="login-brand" href="login.html" aria-label="KidoNest Admin sign in">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8L20 3.5Z" fill="currentColor" opacity=".14"/>
+            <path d="M13.5 19.8c0-4 2.4-6.5 6.5-6.5s6.5 2.5 6.5 6.5-2.4 6.8-6.5 6.8-6.5-2.8-6.5-6.8Z" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M16.4 18.2h.1m7 0h.1M17 22c.9 1 1.8 1.4 3 1.4s2.1-.4 3-1.4" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+          </svg>
+        </span>
+        <span class="login-brand-copy"><strong>KidoNest</strong><small>ADMIN CONSOLE</small></span>
+      </a>
+      <h1>Welcome back</h1>
+      <p class="login-intro">Sign in to continue to your Admin workspace.</p>
+      <form class="login-form" data-admin-login novalidate>
+        <div class="login-field">
+          <label for="adminEmail">Email address</label>
+          <input id="adminEmail" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="login-field">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="login-error" data-login-error role="alert" hidden></p>
+        <button class="login-submit" type="submit">Sign in</button>
+      </form>
+      <p class="login-security-note">Your sign-in is verified securely by the KidoNest API. Passwords are never saved in this browser.</p>
+    </main>
+  </body>
+</html>

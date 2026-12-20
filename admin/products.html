@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-admin-protected>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f5">
+    <meta name="description" content="Manage KidoNest products and storefront visibility.">
+    <title>Products · KidoNest Admin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <link rel="stylesheet" href="assets/css/overlays.css">
+    <link rel="stylesheet" href="assets/css/product-variants.css">
+    <script>document.documentElement.dataset.adminAuth = "checking";</script>
+    <script src="assets/js/auth.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/products.js" defer></script>
+  </head>
+  <body data-admin-protected>
+    <div class="app-shell">
+      <div class="mobile-scrim" id="mobileScrim" aria-hidden="true"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="dashboard.html" aria-label="KidoNest Admin dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8L20 3.5Z" fill="currentColor" opacity=".14"/>
+              <path d="M13.5 19.8c0-4 2.4-6.5 6.5-6.5s6.5 2.5 6.5 6.5-2.4 6.8-6.5 6.8-6.5-2.8-6.5-6.8Z" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16.4 18.2h.1m7 0h.1M17 22c.9 1 1.8 1.4 3 1.4s2.1-.4 3-1.4" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>KidoNest</strong><small>ADMIN CONSOLE</small></span>
+        </a>
+
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="dashboard.html">
+            <i data-lucide="layout-dashboard"></i><span>Dashboard</span>
+          </a>
+          <a class="nav-link active" href="products.html" aria-current="page">
+            <i data-lucide="package-2"></i><span>Products</span>
+          </a>
+          <a class="nav-link" href="categories.html">
+            <i data-lucide="shapes"></i><span>Categories</span>
+          </a>
+          <a class="nav-link" href="inventory.html">
+            <i data-lucide="boxes"></i><span>Inventory</span>
+          </a>
+          <a class="nav-link" href="orders.html">
+            <i data-lucide="shopping-bag"></i><span>Orders</span>
+          </a>
+          <a class="nav-link" href="customers.html">
+            <i data-lucide="users-round"></i><span>Customers</span>
+          </a>
+          <a class="nav-link" href="coupons.html">
+            <i data-lucide="ticket-percent"></i><span>Coupons</span>
+          </a>
+          <a class="nav-link" href="shipping.html">
+            <i data-lucide="truck"></i><span>Shipping &amp; Delivery</span>
+          </a>
+          <a class="nav-link" href="payment.html">
+            <i data-lucide="credit-card"></i><span>Payment Management</span>
+          </a>
+          <a class="nav-link placeholder-link" href="#reviews" data-module="Reviews">
+            <i data-lucide="star"></i><span>Reviews</span>
+          </a>
+
+          <div class="nav-caption nav-caption-spaced">INSIGHTS</div>
+          <a class="nav-link placeholder-link" href="#reports" data-module="Reports">
+            <i data-lucide="chart-no-axes-combined"></i><span>Reports</span>
+          </a>
+          <a class="nav-link" href="settings.html">
+            <i data-lucide="settings-2"></i><span>Settings</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <span class="help-icon"><i data-lucide="sparkles"></i></span>
+            <strong>Made for little moments</strong>
+            <p>A calmer way to care for your shop.</p>
+          </div>
+          <button class="collapse-button" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">
+            <i data-lucide="panel-left-close"></i><span>Collapse menu</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-start">
+            <button class="icon-button mobile-menu-button" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+              <i data-lucide="menu"></i>
+            </button>
+            <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><i data-lucide="chevron-right"></i><strong>Products</strong></div>
+          </div>
+
+          <div class="topbar-actions">
+            <label class="global-search product-global-search">
+              <i data-lucide="search"></i>
+              <input id="productSearch" type="search" autocomplete="off" placeholder="Search products by name or SKU…" aria-label="Search products by name or SKU">
+              <kbd>⌘ K</kbd>
+            </label>
+            <div class="popover-wrap">
+              <button class="icon-button notification-button" id="notificationToggle" type="button" aria-label="Notifications" aria-expanded="false">
+                <i data-lucide="bell"></i><span class="notification-dot"></span>
+              </button>
+              <div class="popover notification-popover" id="notificationMenu" hidden>
+                <div class="popover-heading"><strong>Notifications</strong><span>Today</span></div>
+                <div class="notification-item"><span class="notification-symbol"><i data-lucide="package-check"></i></span><span><strong>New order received</strong><small>Order #KN-2048 · just now</small></span></div>
+                <div class="notification-item"><span class="notification-symbol peach"><i data-lucide="message-circle"></i></span><span><strong>New review to read</strong><small>Sample notification · 2 hours ago</small></span></div>
+                <div class="popover-foot">Sample notifications for preview</div>
+              </div>
+            </div>
+            <div class="topbar-divider"></div>
+            <div class="popover-wrap profile-wrap">
+              <button class="profile-button" id="profileToggle" type="button" aria-expanded="false">
+                <span class="avatar">AM</span>
+                <span class="profile-copy"><strong>Alex Morgan</strong><small>Store admin</small></span>
+                <i data-lucide="chevron-down"></i>
+              </button>
+              <div class="popover profile-popover" id="profileMenu" hidden>
+                <div class="profile-menu-heading"><span class="avatar">AM</span><span><strong>Alex Morgan</strong><small>admin@kidonest.example</small></span></div>
+                <button type="button" class="profile-menu-item" data-toast="Profile settings are a visual placeholder in Phase 1."><i data-lucide="user-round"></i>My profile</button>
+                <button type="button" class="profile-menu-item" data-toast="Settings are a visual placeholder in Phase 1."><i data-lucide="settings-2"></i>Settings</button>
+                <div class="profile-menu-separator"></div>
+                <button type="button" class="profile-menu-item" data-toast="This preview does not have sign-out functionality."><i data-lucide="log-out"></i>Sign out</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-main products-main">
+          <section class="page-heading products-heading">
+            <div class="page-heading-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> CATALOGUE</div>
+              <h1>Products</h1>
+              <p>Manage products, stock, and storefront visibility from one place.</p>
+            </div>
+            <button class="primary-button" id="addProductButton" type="button"><i data-lucide="plus"></i>Add new product</button>
+          </section>
+
+          <div class="sample-notice" role="note">
+            <i data-lucide="info"></i>
+            <span><strong>Database-backed catalogue.</strong> Product changes are saved to the KidoNest backend and published products appear in the Storefront catalogue.</span>
+          </div>
+
+          <section class="summary-grid product-summary-grid" aria-label="Product summary">
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-label">Total products</span><span class="summary-icon products-icon"><i data-lucide="package"></i></span></div>
+              <div class="summary-value" id="totalProductsValue">—</div>
+              <div class="summary-foot"><span class="neutral-foot">In your catalogue</span></div>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-label">Published products</span><span class="summary-icon customers-icon"><i data-lucide="badge-check"></i></span></div>
+              <div class="summary-value" id="activeProductsValue">—</div>
+              <div class="summary-foot"><span class="neutral-foot">Visible in the Storefront</span></div>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-label">Draft products</span><span class="summary-icon orders-icon"><i data-lucide="file-pen-line"></i></span></div>
+              <div class="summary-value" id="draftProductsValue">—</div>
+              <div class="summary-foot"><span class="neutral-foot">Not yet published</span></div>
+            </article>
+            <article class="summary-card">
+              <div class="summary-top"><span class="summary-label">Low stock</span><span class="summary-icon sales-icon"><i data-lucide="triangle-alert"></i></span></div>
+              <div class="summary-value" id="lowStockProductsValue">—</div>
+              <div class="summary-foot"><span class="neutral-foot">1–10 units remaining</span></div>
+            </article>
+          </section>
+
+          <section class="panel product-workspace" aria-labelledby="productListHeading">
+            <div class="product-toolbar">
+              <div class="product-result-label"><strong id="productResultCount">0</strong> products</div>
+              <div class="product-filters" aria-label="Filter products">
+                <label class="product-filter"><i data-lucide="shapes"></i><select id="categoryFilter" aria-label="Filter by category">
+                  <option value="">All categories</option>
+                </select></label>
+                <label class="product-filter"><i data-lucide="list-filter"></i><select id="statusFilter" aria-label="Filter by product status">
+                  <option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option>
+                </select></label>
+                <label class="product-filter"><i data-lucide="boxes"></i><select id="stockFilter" aria-label="Filter by stock status">
+                  <option value="">All stock</option><option value="in-stock">In stock</option><option value="low-stock">Low stock</option><option value="out-of-stock">Out of stock</option>
+                </select></label>
+                <label class="product-filter"><i data-lucide="arrow-up-down"></i><select id="sortProducts" aria-label="Sort products">
+                  <option value="created-desc">Newest first</option><option value="name-asc">Name A–Z</option><option value="name-desc">Name Z–A</option><option value="price-asc">Price low to high</option><option value="price-desc">Price high to low</option><option value="stock-asc">Stock low to high</option><option value="stock-desc">Stock high to low</option>
+                </select></label>
+              </div>
+            </div>
+            <div class="product-table-scroll">
+              <table class="products-table">
+                <thead><tr><th scope="col">PRODUCT</th><th scope="col">SKU</th><th scope="col">CATEGORY</th><th scope="col">PRICE</th><th scope="col">STOCK</th><th scope="col">STATUS</th><th scope="col">CREATED</th><th scope="col">ACTIONS</th></tr></thead>
+                <tbody id="productTableBody"></tbody>
+              </table>
+            </div>
+            <div class="product-table-footer">
+              <span class="product-count-note" id="productPageCount" aria-live="polite"></span>
+              <nav class="product-pagination" id="productPagination" aria-label="Product pages"></nav>
+            </div>
+          </section>
+
+          <footer class="dashboard-footer products-footer"><span>© 2026 KidoNest Admin</span><span>Phase 4 catalogue management <span class="footer-dot">·</span> Backend connected</span></footer>
+        </main>
+      </div>
+      <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <div class="modal-backdrop" id="productModal" hidden>
+      <section class="product-modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+        <header class="product-modal-header">
+          <div><h2 id="productModalTitle">Add new product</h2><p id="productModalSubtitle">Add details for your product catalogue.</p></div>
+          <button class="modal-close" type="button" data-close-product-modal aria-label="Close product form"><i data-lucide="x"></i></button>
+        </header>
+        <form class="product-form" id="productForm" autocomplete="off" novalidate>
+          <div class="product-form-grid">
+            <div class="form-field">
+              <label for="productName">Product name <span class="required-mark">*</span></label>
+              <input class="form-control" id="productName" name="name" type="text" autocomplete="off" maxlength="90" placeholder="e.g. Soft cotton everyday set" required>
+            </div>
+            <div class="form-field">
+              <label for="productSku">SKU <span class="required-mark">*</span></label>
+              <input class="form-control" id="productSku" name="sku" type="text" autocomplete="off" maxlength="32" placeholder="e.g. KN-BOY-104" required>
+            </div>
+            <div class="form-field">
+              <label for="productCategory">Category <span class="required-mark">*</span></label>
+              <select class="form-control" id="productCategory" name="category" required>
+                <option value="">Loading categories…</option>
+              </select>
+              <p class="field-hint" id="productCategoryHint" aria-live="polite">Loading active categories from the backend.</p>
+            </div>
+            <div class="form-field">
+              <label for="regularPrice">Regular price <span class="required-mark">*</span></label>
+              <input class="form-control" id="regularPrice" name="regularPrice" type="number" autocomplete="off" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+            <div class="form-field">
+              <label for="salePrice">Sale price</label>
+              <input class="form-control" id="salePrice" name="salePrice" type="number" autocomplete="off" min="0" step="0.01" placeholder="Optional">
+              <p class="field-hint">Leave blank if the product is not on sale.</p>
+            </div>
+            <div class="form-field">
+              <label for="stockQuantity">Stock quantity <span class="required-mark">*</span></label>
+              <input class="form-control" id="stockQuantity" name="stock" type="number" autocomplete="off" min="0" step="1" placeholder="0" required>
+              <p class="field-hint" id="stockQuantityHint">Set the available stock for this simple product.</p>
+            </div>
+            <div class="form-field">
+              <label for="productStatus">Product status <span class="required-mark">*</span></label>
+              <select class="form-control" id="productStatus" name="status" required>
+                <option value="draft">Draft</option><option value="published">Published</option>
+              </select>
+            </div>
+            <div class="form-field full-width">
+              <label for="shortDescription">Short description <span class="required-mark">*</span></label>
+              <input class="form-control" id="shortDescription" name="shortDescription" type="text" autocomplete="off" maxlength="150" placeholder="A short line to describe this product" required>
+            </div>
+            <div class="form-field full-width">
+              <label for="fullDescription">Full description</label>
+              <textarea class="form-control" id="fullDescription" name="description" autocomplete="off" maxlength="1000" placeholder="Add product details, materials, and care notes…"></textarea>
+            </div>
+            <div class="form-field full-width">
+              <span class="form-field-label">Product images</span>
+              <div class="image-picker">
+                <label class="secondary-button" for="productImages"><i data-lucide="image-plus"></i>Select images</label>
+                <input id="productImages" name="images" type="file" autocomplete="off" accept="image/*" multiple>
+                <span class="image-picker-note">Up to 5 images · JPEG, PNG, WebP or GIF · 5 MB each</span>
+              </div>
+              <div class="image-previews" id="imagePreviews" aria-live="polite"></div>
+            </div>
+            <div class="form-field full-width">
+              <div class="featured-control">
+                <span class="featured-control-copy"><strong>Featured product</strong><small>Highlight this item in the sample storefront.</small></span>
+                <label class="toggle-switch" aria-label="Mark as featured product">
+                  <input id="featuredProduct" name="featured" type="checkbox" autocomplete="off">
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+            </div>
+            <section class="form-field full-width" id="variantManagement" hidden aria-labelledby="variantManagementTitle">
+              <div class="panel-heading">
+                <div><h3 id="variantManagementTitle">Product variants</h3><p>Manage size, color, and other options. Variant SKUs and stock are tracked separately.</p></div>
+                <button class="secondary-button" id="addVariantButton" type="button"><i data-lucide="plus"></i>Add variant</button>
+              </div>
+              <div id="variantList" aria-live="polite"></div>
+              <p class="field-hint" id="variantEmptyState">Save the product first, then add its variants here.</p>
+              <div class="form-field full-width" id="variantEditor" hidden>
+                <div class="product-form-grid">
+                  <div class="form-field"><label for="variantSku">Variant SKU <span class="required-mark">*</span></label><input class="form-control" id="variantSku" type="text" maxlength="32" autocomplete="off" placeholder="e.g. KN-TEE-RED-2Y"></div>
+                  <div class="form-field"><label for="variantSize">Size</label><input class="form-control" id="variantSize" type="text" maxlength="40" autocomplete="off" placeholder="e.g. 2Y"></div>
+                  <div class="form-field"><label for="variantColor">Color</label><input class="form-control" id="variantColor" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Sage"></div>
+                  <div class="form-field"><label for="variantPrice">Price override</label><input class="form-control" id="variantPrice" type="number" min="0.01" step="0.01" placeholder="Use product price"></div>
+                  <div class="form-field"><label for="variantSalePrice">Sale price override</label><input class="form-control" id="variantSalePrice" type="number" min="0.01" step="0.01" placeholder="Use product sale price"></div>
+                  <div class="form-field"><label for="variantStock">Opening stock</label><input class="form-control" id="variantStock" type="number" min="0" max="2147483647" step="1" value="0"><p class="field-hint">Only used when creating a variant. Later changes are recorded in Inventory.</p></div>
+                  <div class="form-field"><label for="variantStatus">Status</label><select class="form-control" id="variantStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
+                  <div class="form-field full-width"><label for="variantOptions">Additional options (JSON object)</label><textarea class="form-control" id="variantOptions" rows="2" maxlength="1000" placeholder='{"Material":"Cotton"}'></textarea><p class="field-hint">Optional extra dimensions, such as material. Size and color have dedicated fields.</p></div>
+                </div>
+                <p class="form-feedback" id="variantFeedback" role="alert" aria-live="polite"></p>
+                <div class="form-actions"><button class="secondary-button" id="cancelVariantButton" type="button">Cancel</button><button class="primary-button" id="saveVariantButton" type="button">Save variant</button></div>
+              </div>
+            </section>
+          </div>
+          <p class="form-feedback" id="formFeedback" role="alert" aria-live="polite"></p>
+          <div class="product-modal-footer">
+            <span class="field-hint"><span class="required-mark">*</span> Required fields</span>
+            <div class="form-actions"><button class="secondary-button" type="button" data-close-product-modal>Cancel</button><button class="primary-button" id="saveProductButton" type="submit"><i data-lucide="check"></i>Save product</button></div>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="detailsModal" hidden>
+      <section class="product-modal details-modal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+        <header class="product-modal-header">
+          <div><h2 id="detailsTitle">Product details</h2><p>Catalogue item details.</p></div>
+          <button class="modal-close" type="button" data-close-details-modal aria-label="Close product details"><i data-lucide="x"></i></button>
+        </header>
+        <div class="details-content" id="detailsContent"></div>
+        <footer class="product-modal-footer">
+          <span class="field-hint">Saved in the KidoNest backend</span>
+          <div class="form-actions"><button class="secondary-button" type="button" data-close-details-modal>Close</button><button class="primary-button" id="editFromDetails" type="button"><i data-lucide="pencil"></i>Edit product</button></div>
+        </footer>
+      </section>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-admin-protected>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f5">
+    <meta name="description" content="Review and manage KidoNest customer orders and delivery details.">
+    <title>Orders · KidoNest Admin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <script>document.documentElement.dataset.adminAuth = "checking";</script>
+    <script src="assets/js/auth.js"></script>
+    <link rel="stylesheet" href="assets/css/orders.css">
+    <link rel="stylesheet" href="assets/css/overlays.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/orders.js" defer></script>
+  </head>
+  <body data-admin-protected>
+    <div class="app-shell">
+      <div class="mobile-scrim" id="mobileScrim" aria-hidden="true"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="dashboard.html" aria-label="KidoNest Admin dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8L20 3.5Z" fill="currentColor" opacity=".14"/>
+              <path d="M13.5 19.8c0-4 2.4-6.5 6.5-6.5s6.5 2.5 6.5 6.5-2.4 6.8-6.5 6.8-6.5-2.8-6.5-6.8Z" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16.4 18.2h.1m7 0h.1M17 22c.9 1 1.8 1.4 3 1.4s2.1-.4 3-1.4" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>KidoNest</strong><small>ADMIN CONSOLE</small></span>
+        </a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+          <a class="nav-link" href="products.html"><i data-lucide="package-2"></i><span>Products</span></a>
+          <a class="nav-link" href="categories.html"><i data-lucide="shapes"></i><span>Categories</span></a>
+          <a class="nav-link" href="inventory.html"><i data-lucide="boxes"></i><span>Inventory</span></a>
+          <a class="nav-link active" href="orders.html" aria-current="page"><i data-lucide="shopping-bag"></i><span>Orders</span></a>
+          <a class="nav-link" href="customers.html"><i data-lucide="users-round"></i><span>Customers</span></a>
+          <a class="nav-link" href="coupons.html"><i data-lucide="ticket-percent"></i><span>Coupons</span></a>
+          <a class="nav-link" href="shipping.html"><i data-lucide="truck"></i><span>Shipping &amp; Delivery</span></a>
+          <a class="nav-link" href="payment.html"><i data-lucide="credit-card"></i><span>Payment Management</span></a>
+          <a class="nav-link placeholder-link" href="#reviews" data-module="Reviews"><i data-lucide="star"></i><span>Reviews</span></a>
+          <div class="nav-caption nav-caption-spaced">INSIGHTS</div>
+          <a class="nav-link placeholder-link" href="#reports" data-module="Reports"><i data-lucide="chart-no-axes-combined"></i><span>Reports</span></a>
+          <a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-icon"><i data-lucide="sparkles"></i></span><strong>Made for little moments</strong><p>A calmer way to care for your shop.</p></div>
+          <button class="collapse-button" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><i data-lucide="panel-left-close"></i><span>Collapse menu</span></button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-start">
+            <button class="icon-button mobile-menu-button" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+            <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><i data-lucide="chevron-right"></i><strong>Orders</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <label class="global-search orders-global-search"><i data-lucide="search"></i><input id="ordersSearch" type="search" autocomplete="off" placeholder="Search order ID or customer…" aria-label="Search by order ID or customer name"><kbd>⌘ K</kbd></label>
+            <div class="popover-wrap">
+              <button class="icon-button notification-button" id="notificationToggle" type="button" aria-label="Notifications" aria-expanded="false"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+              <div class="popover notification-popover" id="notificationMenu" hidden>
+                <div class="popover-heading"><strong>Notifications</strong></div>
+                <div class="popover-foot">Order notifications are not configured.</div>
+              </div>
+            </div>
+            <div class="topbar-divider"></div>
+            <div class="popover-wrap profile-wrap">
+              <button class="profile-button" id="profileToggle" type="button" aria-expanded="false"><span class="avatar">AM</span><span class="profile-copy"><strong>Alex Morgan</strong><small>Store admin</small></span><i data-lucide="chevron-down"></i></button>
+              <div class="popover profile-popover" id="profileMenu" hidden>
+                <a class="profile-menu-item" href="settings.html"><i data-lucide="settings-2"></i>Settings</a>
+                <button type="button" class="profile-menu-item" data-admin-logout><i data-lucide="log-out"></i>Sign out</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-main orders-main">
+          <section class="page-heading orders-page-heading">
+            <div class="page-heading-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> STORE OPERATIONS</div>
+              <h1>Orders</h1>
+              <p>Review customer orders, manage fulfillment, and confirm delivery details.</p>
+            </div>
+          </section>
+
+          <div class="sample-notice" role="note"><i data-lucide="database"></i><span><strong>Live order records.</strong> Status changes are saved to the store database. Cancellation restores stock and releases coupon redemption once.</span></div>
+
+          <section class="summary-grid orders-summary-grid" aria-label="Order overview">
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Total orders</span><span class="summary-icon products-icon"><i data-lucide="shopping-bag"></i></span></div><div class="summary-value" id="totalOrdersValue">—</div><div class="summary-foot"><span class="neutral-foot">All store orders</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Pending</span><span class="summary-icon orders-icon"><i data-lucide="clock-3"></i></span></div><div class="summary-value" id="pendingOrdersValue">—</div><div class="summary-foot"><span class="neutral-foot">Awaiting fulfillment</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Processing</span><span class="summary-icon sales-icon"><i data-lucide="package-check"></i></span></div><div class="summary-value" id="processingOrdersValue">—</div><div class="summary-foot"><span class="neutral-foot">Being prepared for delivery</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Paid revenue</span><span class="summary-icon customers-icon"><i data-lucide="wallet"></i></span></div><div class="summary-value orders-revenue" id="paidRevenueValue">—</div><div class="summary-foot"><span class="neutral-foot">Collected payment records</span></div></article>
+          </section>
+
+          <section class="panel orders-workspace" aria-label="Orders list">
+            <div class="orders-toolbar">
+              <div class="orders-result-label"><strong id="ordersResultCount">0</strong> orders</div>
+              <div class="orders-filters" aria-label="Filter orders">
+                <label class="product-filter"><i data-lucide="list-filter"></i><select id="orderStatusFilter" aria-label="Filter by order status"><option value="">All order statuses</option><option value="Pending">Pending</option><option value="Processing">Processing</option><option value="Shipped">Shipped</option><option value="Delivered">Delivered</option><option value="Cancelled">Cancelled</option></select></label>
+                <label class="product-filter"><i data-lucide="credit-card"></i><select id="paymentStatusFilter" aria-label="Filter by payment status"><option value="">All payment statuses</option><option value="Paid">Paid</option><option value="Pending">Pending</option><option value="Refunded">Refunded</option></select></label>
+                <label class="product-filter"><i data-lucide="arrow-up-down"></i><select id="ordersSort" aria-label="Sort orders"><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="total-desc">Total high to low</option><option value="total-asc">Total low to high</option><option value="customer-asc">Customer A–Z</option></select></label>
+              </div>
+            </div>
+            <div class="orders-table-scroll">
+              <table class="management-orders-table">
+                <thead><tr><th scope="col">ORDER ID</th><th scope="col">CUSTOMER</th><th scope="col">DATE</th><th scope="col">ITEMS</th><th scope="col">TOTAL</th><th scope="col">PAYMENT</th><th scope="col">ORDER STATUS</th><th scope="col">ACTIONS</th></tr></thead>
+                <tbody id="ordersTableBody"></tbody>
+              </table>
+            </div>
+            <div class="orders-table-footer"><span class="orders-count-note" id="ordersPageCount" aria-live="polite"></span><nav class="product-pagination" id="ordersPagination" aria-label="Order pages"></nav></div>
+          </section>
+
+          <footer class="dashboard-footer orders-footer"><span>© 2026 KidoNest Admin</span><span>Order management <span class="footer-dot">·</span> Live database records</span></footer>
+        </main>
+      </div>
+      <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <div class="modal-backdrop" id="orderDetailsModal" hidden>
+      <section class="product-modal order-details-modal" role="dialog" aria-modal="true" aria-labelledby="orderDetailsTitle">
+        <header class="product-modal-header"><div><h2 id="orderDetailsTitle">Order details</h2><p id="orderDetailsSubtitle">Customer shipping and order totals.</p></div><button class="modal-close" type="button" data-close-order-details aria-label="Close order details"><i data-lucide="x"></i></button></header>
+        <div class="order-details-content" id="orderDetailsContent"></div>
+        <footer class="product-modal-footer"><span class="field-hint">Order details from the KidoNest database</span><div class="form-actions"><button class="secondary-button" type="button" data-close-order-details>Close details</button></div></footer>
+      </section>
+    </div>
+  </body>
+</html>

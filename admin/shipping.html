@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-admin-protected>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f5">
+    <meta name="description" content="Manage KidoNest shipping zones, delivery areas, and charges.">
+    <title>Shipping &amp; Delivery · KidoNest Admin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <script>document.documentElement.dataset.adminAuth = "checking";</script>
+    <script src="assets/js/auth.js"></script>
+    <link rel="stylesheet" href="assets/css/shipping.css">
+    <link rel="stylesheet" href="assets/css/overlays.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/shipping.js" defer></script>
+  </head>
+  <body data-admin-protected>
+    <div class="app-shell">
+      <div class="mobile-scrim" id="mobileScrim" aria-hidden="true"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="dashboard.html" aria-label="KidoNest Admin dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8L20 3.5Z" fill="currentColor" opacity=".14"/>
+              <path d="M13.5 19.8c0-4 2.4-6.5 6.5-6.5s6.5 2.5 6.5 6.5-2.4 6.8-6.5 6.8-6.5-2.8-6.5-6.8Z" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16.4 18.2h.1m7 0h.1M17 22c.9 1 1.8 1.4 3 1.4s2.1-.4 3-1.4" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>KidoNest</strong><small>ADMIN CONSOLE</small></span>
+        </a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+          <a class="nav-link" href="products.html"><i data-lucide="package-2"></i><span>Products</span></a>
+          <a class="nav-link" href="categories.html"><i data-lucide="shapes"></i><span>Categories</span></a>
+          <a class="nav-link" href="inventory.html"><i data-lucide="boxes"></i><span>Inventory</span></a>
+          <a class="nav-link" href="orders.html"><i data-lucide="shopping-bag"></i><span>Orders</span></a>
+          <a class="nav-link" href="customers.html"><i data-lucide="users-round"></i><span>Customers</span></a>
+          <a class="nav-link" href="coupons.html"><i data-lucide="ticket-percent"></i><span>Coupons</span></a>
+          <a class="nav-link active" href="shipping.html" aria-current="page"><i data-lucide="truck"></i><span>Shipping &amp; Delivery</span></a>
+          <a class="nav-link" href="payment.html"><i data-lucide="credit-card"></i><span>Payment Management</span></a>
+          <a class="nav-link placeholder-link" href="#reviews" data-module="Reviews"><i data-lucide="star"></i><span>Reviews</span></a>
+          <div class="nav-caption nav-caption-spaced">INSIGHTS</div>
+          <a class="nav-link placeholder-link" href="#reports" data-module="Reports"><i data-lucide="chart-no-axes-combined"></i><span>Reports</span></a>
+          <a class="nav-link" href="settings.html"><i data-lucide="settings-2"></i><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-icon"><i data-lucide="sparkles"></i></span><strong>Made for little moments</strong><p>A calmer way to care for your shop.</p></div>
+          <button class="collapse-button" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><i data-lucide="panel-left-close"></i><span>Collapse menu</span></button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-start">
+            <button class="icon-button mobile-menu-button" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+            <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><i data-lucide="chevron-right"></i><strong>Shipping &amp; Delivery</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <label class="global-search shipping-global-search"><i data-lucide="search"></i><input id="shippingSearch" type="search" autocomplete="off" placeholder="Search zones or areas…" aria-label="Search shipping zones or service areas"><kbd>⌘ K</kbd></label>
+            <div class="popover-wrap">
+              <button class="icon-button notification-button" id="notificationToggle" type="button" aria-label="Notifications" aria-expanded="false"><i data-lucide="bell"></i><span class="notification-dot"></span></button>
+              <div class="popover notification-popover" id="notificationMenu" hidden>
+                <div class="popover-heading"><strong>Notifications</strong><span>Today</span></div>
+                <div class="notification-item"><span class="notification-symbol"><i data-lucide="package-check"></i></span><span><strong>New order received</strong><small>Order #KN-2052 · just now</small></span></div>
+                <div class="notification-item"><span class="notification-symbol peach"><i data-lucide="message-circle"></i></span><span><strong>New review to read</strong><small>Sample notification · 2 hours ago</small></span></div>
+                <div class="popover-foot">Sample notifications for preview</div>
+              </div>
+            </div>
+            <div class="topbar-divider"></div>
+            <div class="popover-wrap profile-wrap">
+              <button class="profile-button" id="profileToggle" type="button" aria-expanded="false"><span class="avatar">AM</span><span class="profile-copy"><strong>Alex Morgan</strong><small>Store admin</small></span><i data-lucide="chevron-down"></i></button>
+              <div class="popover profile-popover" id="profileMenu" hidden>
+                <div class="profile-menu-heading"><span class="avatar">AM</span><span><strong>Alex Morgan</strong><small>admin@kidonest.example</small></span></div>
+                <button type="button" class="profile-menu-item" data-toast="Profile settings are a visual placeholder in this preview."><i data-lucide="user-round"></i>My profile</button>
+                <button type="button" class="profile-menu-item" data-toast="Settings are a visual placeholder in this preview."><i data-lucide="settings-2"></i>Settings</button>
+                <div class="profile-menu-separator"></div>
+                <button type="button" class="profile-menu-item" data-toast="This preview does not have sign-out functionality."><i data-lucide="log-out"></i>Sign out</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="dashboard-main shipping-main">
+          <section class="page-heading shipping-page-heading">
+            <div class="page-heading-copy">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> FULFILLMENT</div>
+              <h1>Shipping &amp; Delivery</h1>
+              <p>Set service areas, delivery charges, and estimated arrival windows.</p>
+            </div>
+            <button class="primary-button add-zone-button" id="addZoneButton" type="button"><i data-lucide="plus"></i><span>Add shipping zone</span></button>
+          </section>
+
+          <div class="sample-notice" role="note"><i data-lucide="info"></i><span><strong>Shipping configuration.</strong> Delivery areas and charges are saved to the KidoNest database.</span></div>
+
+          <section class="summary-grid shipping-summary-grid" aria-label="Shipping overview">
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Total zones</span><span class="summary-icon products-icon"><i data-lucide="map-pinned"></i></span></div><div class="summary-value" id="totalZonesValue">—</div><div class="summary-foot"><span class="neutral-foot">Configured delivery zones</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Active zones</span><span class="summary-icon customers-icon"><i data-lucide="badge-check"></i></span></div><div class="summary-value" id="activeZonesValue">—</div><div class="summary-foot"><span class="neutral-foot">Available for checkout</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Free-shipping thresholds</span><span class="summary-icon orders-icon"><i data-lucide="package-check"></i></span></div><div class="summary-value" id="thresholdZonesValue">—</div><div class="summary-foot"><span class="neutral-foot">Zones with a qualifying order minimum</span></div></article>
+            <article class="summary-card"><div class="summary-top"><span class="summary-label">Average delivery charge</span><span class="summary-icon sales-icon"><i data-lucide="wallet"></i></span></div><div class="summary-value shipping-average" id="averageChargeValue">—</div><div class="summary-foot"><span class="neutral-foot">Across all configured zones</span></div></article>
+          </section>
+
+          <section class="panel shipping-workspace" aria-label="Shipping zones">
+            <div class="shipping-toolbar">
+              <div class="shipping-result-label"><strong id="zonesResultCount">0</strong> shipping zones</div>
+              <div class="shipping-controls" aria-label="Filter and sort shipping zones">
+                <label class="product-filter"><i data-lucide="list-filter"></i><select id="zoneStatusFilter" aria-label="Filter by zone status"><option value="">All statuses</option><option value="Active">Active</option><option value="Inactive">Inactive</option></select></label>
+                <label class="product-filter"><i data-lucide="arrow-up-down"></i><select id="zonesSort" aria-label="Sort shipping zones"><option value="name-asc">Zone name A–Z</option><option value="name-desc">Zone name Z–A</option><option value="charge-asc">Charge low to high</option><option value="charge-desc">Charge high to low</option><option value="delivery-asc">Fastest delivery</option><option value="delivery-desc">Longest delivery</option><option value="threshold-asc">Threshold low to high</option></select></label>
+              </div>
+            </div>
+            <div class="shipping-table-scroll">
+              <table class="management-shipping-table">
+                <thead><tr><th scope="col">ZONE NAME</th><th scope="col">AREAS</th><th scope="col">DELIVERY CHARGE</th><th scope="col">ESTIMATED DELIVERY TIME</th><th scope="col">FREE SHIPPING THRESHOLD</th><th scope="col">STATUS</th><th scope="col">ACTIONS</th></tr></thead>
+                <tbody id="zonesTableBody"></tbody>
+              </table>
+            </div>
+            <div class="shipping-table-footer"><span class="shipping-count-note" id="zonesPageCount" aria-live="polite"></span><nav class="product-pagination" id="zonesPagination" aria-label="Shipping zone pages"></nav></div>
+          </section>
+
+          <footer class="dashboard-footer shipping-footer"><span>© 2026 KidoNest Admin</span><span>Shipping configuration <span class="footer-dot">·</span> Live delivery settings</span></footer>
+        </main>
+      </div>
+      <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <div class="modal-backdrop" id="zoneModal" hidden>
+      <section class="product-modal zone-modal" role="dialog" aria-modal="true" aria-labelledby="zoneModalTitle">
+        <header class="product-modal-header"><div><h2 id="zoneModalTitle">Add shipping zone</h2><p id="zoneModalSubtitle">Define a delivery area, charge, and estimated arrival window.</p></div><button class="modal-close" type="button" data-close-zone-modal aria-label="Close shipping zone form"><i data-lucide="x"></i></button></header>
+        <form id="zoneForm" novalidate>
+          <div class="zone-form-content">
+            <div class="zone-form-error" id="zoneFormError" role="alert" hidden></div>
+            <div class="zone-form-grid">
+              <label class="form-field zone-name-field"><span>Zone name <b>*</b></span><input id="zoneName" name="name" type="text" maxlength="50" autocomplete="off" placeholder="e.g. Central District" required></label>
+              <label class="form-field zone-areas-field"><span>Areas <b>*</b></span><textarea id="zoneAreas" name="areas" rows="3" placeholder="Enter area names separated by commas" required></textarea><small>Separate each city, district, or postal area with a comma.</small></label>
+              <label class="form-field"><span>Delivery charge (৳) <b>*</b></span><input id="zoneCharge" name="charge" type="number" min="0" step="0.01" placeholder="80.00" required></label>
+              <fieldset class="form-field zone-delivery-field"><legend>Estimated delivery time (business days) <b>*</b></legend><div class="zone-days-inputs"><label><span class="sr-only">Minimum delivery days</span><input id="zoneMinDays" name="minDays" type="number" min="1" step="1" placeholder="2" required></label><span>to</span><label><span class="sr-only">Maximum delivery days</span><input id="zoneMaxDays" name="maxDays" type="number" min="1" step="1" placeholder="4" required></label></div><small>Enter the minimum and maximum number of business days.</small></fieldset>
+              <label class="form-field"><span>Free shipping threshold (৳)</span><input id="zoneThreshold" name="threshold" type="number" min="0" step="0.01" placeholder="0.00"><small>Enter 0 if this zone has no free-shipping threshold.</small></label>
+              <label class="form-field"><span>Status</span><select id="zoneStatus" name="status"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></label>
+            </div>
+          </div>
+          <footer class="product-modal-footer"><span class="field-hint">Changes are saved to the shipping configuration.</span><div class="form-actions"><button class="secondary-button" type="button" data-close-zone-modal>Cancel</button><button class="primary-button" id="saveZoneButton" type="submit">Save zone</button></div></footer>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>

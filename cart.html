@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6f0">
+  <meta name="description" content="Review your KidoNest shopping bag.">
+  <title>Your Bag — KidoNest</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="store-page cart-page">
+  <div class="announcement">
+    <p>A little something for their next big adventure <span>—</span> discover the collection</p>
+    <a href="index.html#new-in">Shop new arrivals <span aria-hidden="true">→</span></a>
+  </div>
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="wordmark" href="index.html#top">
+        <span class="wordmark-main"><span>Kido</span><b>Nest</b></span>
+        <span class="wordmark-tagline">COMFORT IN EVERY HUG</span>
+      </a>
+      <button class="mobile-menu-toggle icon-button" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#shop">Shop</a>
+        <a href="index.html#boys">Boys</a>
+        <a href="index.html#girls">Girls</a>
+        <a href="index.html#baby">Baby</a>
+        <a href="index.html#new-in">New In</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-toggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>
+        </button>
+        <button class="icon-button wishlist-toggle" aria-label="Wishlist, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 8.7c0 4.2-8.2 10-8.2 10s-8.2-5.8-8.2-10A4.2 4.2 0 0 1 12 6.2a4.2 4.2 0 0 1 8.2 2.5Z"/></svg>
+          <span class="count-badge wishlist-count">0</span>
+        </button>
+        <button class="icon-button cart-toggle" aria-label="Shopping bag, 0 items">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span class="count-badge cart-count">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="search-panel" aria-hidden="true">
+      <label class="sr-only" for="site-search">Search products</label>
+      <input id="site-search" type="search" placeholder="What are you looking for?">
+      <button class="search-submit" type="button">Search</button>
+    </div>
+  </header>
+
+  <main class="store-page-main section-wrap" data-cart-page>
+    <a class="archive-back-link" href="index.html#shop"><span aria-hidden="true">←</span> Continue shopping</a>
+    <section class="page-intro compact-page-intro">
+      <span class="eyebrow">YOUR LITTLE FINDS</span>
+      <h1>Your <em>bag.</em></h1>
+      <p data-cart-count>0 items</p>
+      <p class="checkout-message" data-cart-message role="status" aria-live="polite"></p>
+    </section>
+    <div class="cart-layout">
+      <section class="cart-items" aria-label="Items in your shopping bag">
+        <div data-cart-items></div>
+        <div class="empty-state" data-cart-empty hidden>
+          <span class="empty-state-icon" aria-hidden="true">♡</span>
+          <h2>Your bag is taking a little break.</h2>
+          <p>Find something lovely for their next little adventure.</p>
+          <a class="button button-dark" href="index.html#shop">Explore collections <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+      <aside class="cart-summary" data-cart-summary hidden>
+        <h2>Order summary</h2>
+        <div class="summary-row"><span>Items subtotal</span><strong data-cart-subtotal>৳0</strong></div>
+        <p class="summary-note">Delivery is calculated for your district and area at checkout.</p>
+        <a class="button button-dark cart-checkout-button" data-cart-checkout href="checkout.html">Continue to checkout <span aria-hidden="true">→</span></a>
+        <p class="summary-safe-note">Your bag is checked against live prices and stock when you place an order.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="archive-footer">
+    <div class="section-wrap">
+      <a class="wordmark" href="index.html#top">
+        <span class="wordmark-main"><span>Kido</span><b>Nest</b></span>
+        <span class="wordmark-tagline">COMFORT IN EVERY HUG</span>
+      </a>
+      <p>Thoughtfully chosen styles for all the little moments that mean a lot.</p>
+      <span>© 2026 KidoNest. Comfort in every hug.</span>
+    </div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en" data-admin-protected>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f7f5">
+    <meta name="description" content="Manage fictional KidoNest store and admin settings in this local preview.">
+    <title>Settings · KidoNest Admin</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <script>document.documentElement.dataset.adminAuth = "checking";</script>
+    <script src="assets/js/auth.js"></script>
+    <link rel="stylesheet" href="assets/css/settings.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="assets/js/settings.js" defer></script>
+  </head>
+  <body data-admin-protected>
+    <div class="app-shell">
+      <div class="mobile-scrim" id="mobileScrim" aria-hidden="true"></div>
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="dashboard.html" aria-label="KidoNest Admin dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 3.5 34.3 11.8v16.4L20 36.5 5.7 28.2V11.8L20 3.5Z" fill="currentColor" opacity=".14"/>
+              <path d="M13.5 19.8c0-4 2.4-6.5 6.5-6.5s6.5 2.5 6.5 6.5-2.4 6.8-6.5 6.8-6.5-2.8-6.5-6.8Z" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M16.4 18.2h.1m7 0h.1M17 22c.9 1 1.8 1.4 3 1.4s2.1-.4 3-1.4" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+            </svg>
+          </span>
+          <span class="brand-copy"><strong>KidoNest</strong><small>ADMIN CONSOLE</small></span>
+        </a>
+        <div class="nav-caption">WORKSPACE</div>
+        <nav class="side-nav">
+          <a class="nav-link" href="dashboard.html"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+          <a class="nav-link" href="products.html"><i data-lucide="package-2"></i><span>Products</span></a>
+          <a class="nav-link" href="categories.html"><i data-lucide="shapes"></i><span>Categories</span></a>
+          <a class="nav-link" href="inventory.html"><i data-lucide="boxes"></i><span>Inventory</span></a>
+          <a class="nav-link" href="orders.html"><i data-lucide="shopping-bag"></i><span>Orders</span></a>
+          <a class="nav-link" href="customers.html"><i data-lucide="users-round"></i><span>Customers</span></a>
+          <a class="nav-link" href="coupons.html"><i data-lucide="ticket-percent"></i><span>Coupons</span></a>
+          <a class="nav-link" href="shipping.html"><i data-lucide="truck"></i><span>Shipping &amp; Delivery</span></a>
+          <a class="nav-link" href="payment.html"><i data-lucide="credit-card"></i><span>Payment Management</span></a>
+          <a class="nav-link placeholder-link" href="#reviews" data-module="Reviews"><i data-lucide="star"></i><span>Reviews</span></a>
+          <div class="nav-caption nav-caption-spaced">INSIGHTS</div>
+          <a class="nav-link placeholder-link" href="#reports" data-module="Reports"><i data-lucide="chart-no-axes-combined"></i><span>Reports</span></a>
+          <a class="nav-link active" href="settings.html" aria-current="page"><i data-lucide="settings-2"></i><span>Settings</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="help-card"><span class="help-icon"><i data-lucide="sparkles"></i></span><strong>Made for little moments</strong><p>A calmer way to care for your shop.</p></div>
+          <button class="collapse-button" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar"><i data-lucide="panel-left-close"></i><span>Collapse menu</span></button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-start">
+            <button class="icon-button mobile-menu-button" id="mobileMenuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+            <div class="breadcrumb"><a href="dashboard.html">Dashboard</a><i data-lucide="chevron-right"></i><strong>Settings</strong></div>
+          </div>
+          <div class="topbar-actions">
+            <span class="admin-preview-chip"><i data-lucide="eye"></i> Preview mode</span>
+            <span class="avatar" aria-label="Store admin">AM</span>
+            <span class="profile-copy"><strong>Alex Morgan</strong><small>Store admin</small></span>
+            <button class="auth-logout-button" type="button" data-admin-logout>Sign out</button>
+          </div>
+        </header>
+
+        <main class="dashboard-main settings-main">
+          <section class="page-heading settings-page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-dot"></span> ADMINISTRATION</div>
+              <h1>Settings</h1>
+              <p>Manage your store preferences and admin profile.</p>
+            </div>
+          </section>
+
+          <div class="sample-notice settings-notice" role="note">
+            <i data-lucide="info"></i>
+            <span><strong>Preview settings only.</strong> Changes are held in memory on this page and reset when it is reloaded. No settings are sent to a server or saved to browser storage.</span>
+          </div>
+
+          <div class="settings-grid">
+            <section class="panel settings-card" aria-labelledby="generalSettingsHeading">
+              <form id="generalSettingsForm" class="settings-form" data-settings-form="general">
+                <header class="settings-card-heading">
+                  <span class="settings-section-icon"><i data-lucide="store"></i></span>
+                  <div><h2 id="generalSettingsHeading">General settings</h2><p>Set your store name, logo, and primary contact details.</p></div>
+                </header>
+                <div class="settings-fields">
+                  <div class="settings-field full-width">
+                    <label for="storeName">Store name <span class="required-mark">*</span></label>
+                    <input class="form-control" id="storeName" name="storeName" type="text" value="KidoNest" maxlength="80" autocomplete="organization" required>
+                  </div>
+                  <div class="settings-field full-width">
+                    <label for="storeLogo">Store logo</label>
+                    <div class="logo-control">
+                      <div class="logo-preview" id="logoPreview" aria-label="Current logo preview"><i data-lucide="baby"></i></div>
+                      <div class="logo-control-copy">
+                        <label class="secondary-button logo-upload-button" for="storeLogo"><i data-lucide="image-plus"></i>Choose logo</label>
+                        <input class="visually-hidden-file" id="storeLogo" name="logo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="logoFileName logoHelp">
+                        <span class="logo-file-name" id="logoFileName">Default KidoNest logo</span>
+                        <small class="field-hint" id="logoHelp">PNG, JPG, or WebP · up to 5 MB · preview only</small>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="settings-field">
+                    <label for="contactEmail">Contact email <span class="required-mark">*</span></label>
+                    <input class="form-control" id="contactEmail" name="contactEmail" type="email" value="hello@kidonest.example" maxlength="120" autocomplete="email" required>
+                  </div>
+                  <div class="settings-field">
+                    <label for="contactPhone">Contact phone <span class="required-mark">*</span></label>
+                    <input class="form-control" id="contactPhone" name="contactPhone" type="tel" value="+880 1700 000000" pattern="[+]?(?=(?:[^0-9]*[0-9]){7,20}[^0-9]*$)[0-9 \x28\x29\x2d]+" maxlength="32" autocomplete="tel" title="Enter 7 to 20 digits; spaces, parentheses, and hyphens are optional." required>
+                  </div>
+                </div>
+                <footer class="settings-card-footer"><span class="field-hint">Preview changes only</span><div class="settings-actions"><button class="secondary-button" type="button" data-reset-form>Cancel</button><button class="primary-button" type="submit"><i data-lucide="check"></i>Save changes</button></div></footer>
+              </form>
+            </section>
+
+            <section class="panel settings-card" aria-labelledby="storeInformationHeading">
+              <form id="storeInformationForm" class="settings-form" data-settings-form="store">
+                <header class="settings-card-heading">
+                  <span class="settings-section-icon peach-icon"><i data-lucide="map-pin"></i></span>
+                  <div><h2 id="storeInformationHeading">Store information</h2><p>Address and customer-facing contact details.</p></div>
+                </header>
+                <div class="settings-fields">
+                  <div class="settings-field full-width">
+                    <label for="storeAddress">Store address <span class="required-mark">*</span></label>
+                    <textarea class="form-control" id="storeAddress" name="address" maxlength="220" autocomplete="street-address" required>House 12, Road 4, Dhanmondi, Dhaka</textarea>
+                  </div>
+                  <div class="settings-field">
+                    <label for="storeEmail">Store email <span class="required-mark">*</span></label>
+                    <input class="form-control" id="storeEmail" name="email" type="email" value="support@kidonest.example" maxlength="120" autocomplete="email" required>
+                  </div>
+                  <div class="settings-field">
+                    <label for="storePhone">Store phone <span class="required-mark">*</span></label>
+                    <input class="form-control" id="storePhone" name="phone" type="tel" value="+880 1700 000001" pattern="[+]?(?=(?:[^0-9]*[0-9]){7,20}[^0-9]*$)[0-9 \x28\x29\x2d]+" maxlength="32" autocomplete="tel" title="Enter 7 to 20 digits; spaces, parentheses, and hyphens are optional." required>
+                  </div>
+                </div>
+                <footer class="settings-card-footer"><span class="field-hint">Preview changes only</span><div class="settings-actions"><button class="secondary-button" type="button" data-reset-form>Cancel</button><button class="primary-button" type="submit"><i data-lucide="check"></i>Save changes</button></div></footer>
+              </form>
+            </section>
+
+            <section class="panel settings-card" aria-labelledby="regionalSettingsHeading">
+              <form id="regionalSettingsForm" class="settings-form" data-settings-form="regional">
+                <header class="settings-card-heading">
+                  <span class="settings-section-icon mint-icon"><i data-lucide="globe-2"></i></span>
+                  <div><h2 id="regionalSettingsHeading">Currency &amp; regional settings</h2><p>Choose the currency and timezone used in the admin preview.</p></div>
+                </header>
+                <div class="settings-fields">
+                  <div class="settings-field">
+                    <label for="currency">Store currency</label>
+                    <select class="form-control" id="currency" name="currency">
+                      <option value="BDT">BDT — Bangladeshi Taka</option>
+                    </select>
+                    <small class="field-hint">BDT is the supported preview currency.</small>
+                  </div>
+                  <div class="settings-field">
+                    <label for="timezone">Timezone <span class="required-mark">*</span></label>
+                    <select class="form-control" id="timezone" name="timezone" required>
+                      <option value="Asia/Dhaka">Bangladesh Standard Time (UTC+06:00)</option>
+                      <option value="UTC">Coordinated Universal Time (UTC+00:00)</option>
+                    </select>
+                  </div>
+                </div>
+                <footer class="settings-card-footer"><span class="field-hint">Preview changes only</span><div class="settings-actions"><button class="secondary-button" type="button" data-reset-form>Cancel</button><button class="primary-button" type="submit"><i data-lucide="check"></i>Save changes</button></div></footer>
+              </form>
+            </section>
+
+            <section class="panel settings-card" aria-labelledby="orderSettingsHeading">
+              <form id="orderSettingsForm" class="settings-form" data-settings-form="orders">
+                <header class="settings-card-heading">
+                  <span class="settings-section-icon lilac-icon"><i data-lucide="shopping-bag"></i></span>
+                  <div><h2 id="orderSettingsHeading">Order settings</h2><p>Set basic preferences for sample orders.</p></div>
+                </header>
+                <div class="settings-fields">
+                  <div class="settings-field">
+                    <label for="orderPrefix">Order number prefix <span class="required-mark">*</span></label>
+                    <input class="form-control" id="orderPrefix" name="orderPrefix" type="text" value="KN-" maxlength="8" pattern="[A-Za-z0-9-]{1,8}" title="Use 1 to 8 letters, numbers, or hyphens." required>
+                  </div>
+                  <div class="settings-field">
+                    <label for="defaultOrderStatus">Default order status</label>
+                    <select class="form-control" id="defaultOrderStatus" name="defaultStatus">
+                      <option>Pending</option><option>Processing</option>
+                    </select>
+                  </div>
+                  <label class="settings-checkbox-row">
+                    <input type="checkbox" name="guestCheckout" checked>
+                    <span><strong>Allow guest checkout</strong><small>Let customers place a sample order without an account.</small></span>
+                  </label>
+                  <label class="settings-checkbox-row">
+                    <input type="checkbox" name="requirePhone" checked>
+                    <span><strong>Require a contact phone</strong><small>Request a phone number with each sample order.</small></span>
+                  </label>
+                </div>
+                <footer class="settings-card-footer"><span class="field-hint">Preview changes only</span><div class="settings-actions"><button class="secondary-button" type="button" data-reset-form>Cancel</button><button class="primary-button" type="submit"><i data-lucide="check"></i>Save changes</button></div></footer>
+              </form>
+            </section>
+
+            <section class="panel settings-card" aria-labelledby="notificationSettingsHeading">
+              <form id="notificationSettingsForm" class="settings-form" data-settings-form="notifications">
+                <header class="settings-card-heading">
+                  <span class="settings-section-icon yellow-icon"><i data-lucide="bell"></i></span>
+                  <div><h2 id="notificationSettingsHeading">Notification settings</h2><p>Choose which sample admin alerts you want to see.</p></div>
+                </header>
+                <div class="settings-checkbox-list">
+                  <label class="settings-checkbox-row">
+                    <input type="checkbox" name="newOrders" checked>
+                    <span><strong>New order alerts</strong><small>Show a notification when a sample order arrives.</small></span>
+                  </label>
+                  <label class="settings-checkbox-row">
+                    <input type="checkbox" name="lowStock" checked>
+                    <span><strong>Low-stock alerts</strong><small>Highlight products that need a stock review.</small></span>
+                  </label>
+                  <label class="settings-checkbox-row">
+                    <input type="checkbox" name="customerMessages">
+                    <span><strong>Customer message alerts</strong><small>Show a notification for a new customer message.</small></span>
+                  </label>
+                  <label class="settings-checkbox-row">
+                    <input type="checkbox" name="emailDigest">
+                    <span><strong>Email summary</strong><small>Preview a daily summary preference; no email is sent.</small></span>
+                  </label>
+                </div>
+                <footer class="settings-card-footer"><span class="field-hint">Preview changes only</span><div class="settings-actions"><button class="secondary-button" type="button" data-reset-form>Cancel</button><button class="primary-button" type="submit"><i data-lucide="check"></i>Save changes</button></div></footer>
+              </form>
+            </section>
+
+            <section class="panel settings-card" aria-labelledby="adminProfileHeading">
+              <form id="adminProfileForm" class="settings-form" data-settings-form="profile">
+                <header class="settings-card-heading">
+                  <span class="settings-section-icon blue-icon"><i data-lucide="user-round-cog"></i></span>
+                  <div><h2 id="adminProfileHeading">Admin profile settings</h2><p>Update the sample administrator’s contact details.</p></div>
+                </header>
+                <div class="settings-fields">
+                  <div class="settings-field">
+                    <label for="adminName">Full name <span class="required-mark">*</span></label>
+                    <input class="form-control" id="adminName" name="name" type="text" value="Alex Morgan" maxlength="80" autocomplete="name" required>
+                  </div>
+                  <div class="settings-field">
+                    <label for="adminRole">Role</label>
+                    <input class="form-control" id="adminRole" name="role" type="text" value="Store admin" readonly>
+                  </div>
+                  <div class="settings-field">
+                    <label for="adminEmail">Email address <span class="required-mark">*</span></label>
+                    <input class="form-control" id="adminEmail" name="email" type="email" value="admin@kidonest.example" maxlength="120" autocomplete="email" required>
+                  </div>
+                  <div class="settings-field">
+                    <label for="adminPhone">Phone number</label>
+                    <input class="form-control" id="adminPhone" name="phone" type="tel" value="+880 1700 000010" pattern="[+]?(?=(?:[^0-9]*[0-9]){7,20}[^0-9]*$)[0-9 \x28\x29\x2d]+" maxlength="32" autocomplete="tel" title="Enter 7 to 20 digits; spaces, parentheses, and hyphens are optional.">
+                  </div>
+                </div>
+                <div class="profile-security-note"><i data-lucide="shield-check"></i><span>Password and account security are not managed in this preview.</span></div>
+                <footer class="settings-card-footer"><span class="field-hint">Preview changes only</span><div class="settings-actions"><button class="secondary-button" type="button" data-reset-form>Cancel</button><button class="primary-button" type="submit"><i data-lucide="check"></i>Save changes</button></div></footer>
+              </form>
+            </section>
+          </div>
+
+          <footer class="dashboard-footer settings-footer"><span>© 2026 KidoNest Admin</span><span>Admin settings preview <span class="footer-dot">·</span> Fictional in-memory data</span></footer>
+        </main>
+      </div>
+      <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </body>
+</html>
